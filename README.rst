@@ -2,6 +2,20 @@
 Awesome Django Timezones
 =============================
 
+.. warning::
+
+    **This project is no longer maintained and will be archived.** Use
+    `django-tz-detect <https://github.com/adamcharnock/django-tz-detect>`_ instead
+    (`on PyPI <https://pypi.org/project/django-tz-detect/>`__: ``pip install django-tz-detect``).
+
+    **Known issue:** ``TimezonesMiddleware`` can crash requests when https://ipapi.co rate-limits
+    your lookups. With ``USE_TZ`` enabled, any request with a missing or empty
+    ``timezone`` cookie triggers a lookup.
+    When the ``ipapi`` client raises ``RateLimited`` (current releases do on HTTP 429), the middleware
+    does not catch it, so the request fails before reaching your view. ``AWESOME_TZ_DEFAULT_TZ`` does not
+    prevent this. Only requests with a nonempty ``timezone`` cookie skip the lookup. See
+    `issue 3 <https://github.com/wgordon17/awesome-django-timezones/issues/3>`_.
+
 .. image:: https://badge.fury.io/py/awesome-django-timezones.svg
     :target: https://badge.fury.io/py/awesome-django-timezones
 
